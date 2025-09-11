@@ -7,11 +7,14 @@ export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: "app",
+      name: "host_app",
       remotes: {
         remoteApp: "http://localhost:5001/assets/remoteEntry.js",
+        mfeProducts: "http://localhost:5002/assets/remoteEntry.js",
+        mfeProfile: "http://localhost:5003/assets/remoteEntry.js",
+        sharedDesignSystem: "http://localhost:5004/assets/remoteEntry.js",
       },
-      shared: ["react", "react-dom"],
+      shared: ["react", "react-dom", "react-router"],
     }),
   ],
   build: {
@@ -19,5 +22,8 @@ export default defineConfig({
     target: "esnext",
     minify: false,
     cssCodeSplit: false,
+  },
+  server: {
+    port: 5000,
   },
 });

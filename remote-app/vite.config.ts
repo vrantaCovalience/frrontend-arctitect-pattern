@@ -9,7 +9,7 @@ export default defineConfig({
       name: "remote_app",
       filename: "remoteEntry.js",
       exposes: {
-        "./RemoteApp": "./src/App.tsx",
+        "./RemoteApp": "./src/pages/payment",
       },
       shared: ["react", "react-dom", "react-router"],
     }),
