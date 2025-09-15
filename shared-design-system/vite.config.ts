@@ -12,10 +12,7 @@ export default defineConfig({
       name: "shared_design_system",
       filename: "remoteEntry.js",
       exposes: {
-        "./Button": "./src/components/ui/button.tsx",
-        "./Card": "./src/components/ui/card.tsx",
-        "./Modal": "./src/components/Modal.tsx",
-        "./LoadingSpinner": "./src/components/LoadingSpinner.tsx",
+        "./components/ui": "./src/components/ui/index.ts",
       },
       shared: ["react", "react-dom"],
     }),

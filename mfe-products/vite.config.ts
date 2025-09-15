@@ -12,11 +12,9 @@ export default defineConfig({
         sharedDesignSystem: "http://localhost:5004/assets/remoteEntry.js",
       },
       exposes: {
-        "./ProductsApp": "./src/App.tsx",
-        "./ProductList": "./src/components/ProductList.tsx",
-        "./ProductDetail": "./src/components/ProductDetail.tsx",
+        "./ProductList": "./src/pages/productListing/index.tsx",
       },
-      shared: ["react", "react-dom", "react-router"],
+      shared: ["react", "react-dom"],
     }),
   ],
   build: {

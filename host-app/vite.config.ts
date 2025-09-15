@@ -1,15 +1,17 @@
 import federation from "@originjs/vite-plugin-federation";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import path from "path";
 import { defineConfig } from "vite";
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    tailwindcss(),
     federation({
       name: "host_app",
       remotes: {
-        remoteApp: "http://localhost:5001/assets/remoteEntry.js",
         mfeProducts: "http://localhost:5002/assets/remoteEntry.js",
         mfeProfile: "http://localhost:5003/assets/remoteEntry.js",
         sharedDesignSystem: "http://localhost:5004/assets/remoteEntry.js",
@@ -17,6 +19,11 @@ export default defineConfig({
       shared: ["react", "react-dom", "react-router"],
     }),
   ],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
   build: {
     modulePreload: false,
     target: "esnext",

@@ -12,9 +12,7 @@ export default defineConfig({
         sharedDesignSystem: "http://localhost:5004/assets/remoteEntry.js",
       },
       exposes: {
-        "./ProfileApp": "./src/App.tsx",
-        "./UserProfile": "./src/components/UserProfile.tsx",
-        "./EditProfile": "./src/components/EditProfile.tsx",
+        "./ProfilePage": "./src/pages/profile/index.tsx",
       },
       shared: ["react", "react-dom", "react-router"],
     }),
